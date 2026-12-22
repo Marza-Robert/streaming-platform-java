@@ -1,4 +1,6 @@
 package model;
+import exception.ContinutIndisponibilException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,6 +9,7 @@ public class Utilizator {
     private Abonament abonament;
     private Preferinte preferinte=new Preferinte();
     private List<Continut> watchlist=new ArrayList<>();
+    private List<Vizionare> istoric=new ArrayList<>();
 
     public Utilizator(String username , Abonament abonament){
         this.username=username;
@@ -34,6 +37,10 @@ public class Utilizator {
         return this.watchlist;
     }
 
+    public List<Vizionare> getIstoric(){
+        return this.istoric;
+    }
+
     public void adaugaInWatchlist(Continut c)
     {
         if(!watchlist.contains(c))
@@ -42,6 +49,14 @@ public class Utilizator {
     public void scoateDinWatchlist(Continut c)
     {
         watchlist.remove(c);
+    }
+
+    public void vizioneaza(Continut c,Vizionabil v) throws ContinutIndisponibilException {
+        if(!abonament.permiteAcces(c)){
+            throw new ContinutIndisponibilException("Ai nevoie de abonament Premium pentru" +c.getTitlu()+".");
+        }
+        istoric.add(new Vizionare(c,v));
+
     }
 
     @Override
