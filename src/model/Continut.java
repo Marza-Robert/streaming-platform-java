@@ -13,9 +13,7 @@ public abstract class Continut {
         return id;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+
 
     public String getTitlu() {
         return titlu;

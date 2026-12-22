@@ -32,9 +32,7 @@ public class Film extends Continut implements Vizionabil {
         return actori;
     }
 
-    public void setActori(List<Actor> actori) {
-        this.actori = actori;
-    }
+
 
     public void adaugaActor(Actor a) {
         actori.add(a);
