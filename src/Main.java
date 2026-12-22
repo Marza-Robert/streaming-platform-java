@@ -34,17 +34,14 @@ public class Main {
         }
 
         // ===== AICI PUI TESTELE =====
-        try {
-            platforma.modificaContinut(1, "Inception 2", 2020, sf, true);
-            System.out.println("Dupa modificare: " + platforma.gasesteDupaId(1));
+        platforma.adaugaContinut(new Film(3, "Interstellar", 2014, sf, "O calatorie in spatiu.",
+                "postere/interstellar.jpg", false, 169, nolan));
 
-            platforma.stergeContinut(2);
-            System.out.println("Titluri ramase: " + platforma.getCatalog().size());
-
-            platforma.stergeContinut(99);
-        } catch (DateInvalideException e) {
-            System.out.println("Eroare: " + e.getMessage());
-        }
+        System.out.println("Titlu 'in': " + platforma.cauta("in"));
+        System.out.println("Titlu 'in' + 2014: " + platforma.cauta("in", 2014));
+        System.out.println("Gen SF: " + platforma.cauta(new Gen("SF")));
+        System.out.println("Seriale: " + platforma.filtreazaDupaTip("Serial"));
+        System.out.println("Titlu 'xyz': " + platforma.cauta("xyz"));
         // ===== PANA AICI =====
 
         // fereastra de test, o inlocuim mai tarziu cu LoginFrame

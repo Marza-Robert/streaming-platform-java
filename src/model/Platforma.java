@@ -54,6 +54,50 @@ public class Platforma {
         return c;
     }
 
+    // cautare dupa titlu (sau o parte din titlu)
+    public List<Continut> cauta(String titlu) {
+        List<Continut> rezultat = new ArrayList<>();
+        for (Continut c : catalog.values()) {
+            if (c.getTitlu().toLowerCase().contains(titlu.toLowerCase())) {
+                rezultat.add(c);
+            }
+        }
+        return rezultat;
+    }
+
+    // cautare dupa titlu si an
+    public List<Continut> cauta(String titlu, int an) {
+        List<Continut> rezultat = new ArrayList<>();
+        for (Continut c : cauta(titlu)) {
+            if (c.getAn() == an) {
+                rezultat.add(c);
+            }
+        }
+        return rezultat;
+    }
+
+    // cautare dupa gen
+    public List<Continut> cauta(Gen gen) {
+        List<Continut> rezultat = new ArrayList<>();
+        for (Continut c : catalog.values()) {
+            if (c.getGen().equals(gen)) {
+                rezultat.add(c);
+            }
+        }
+        return rezultat;
+    }
+
+    // tip = "Film" sau "Serial"
+    public List<Continut> filtreazaDupaTip(String tip) {
+        List<Continut> rezultat = new ArrayList<>();
+        for (Continut c : catalog.values()) {
+            if (c.getTip().equals(tip)) {
+                rezultat.add(c);
+            }
+        }
+        return rezultat;
+    }
+
     private void verificaDate(String titlu, int an) throws DateInvalideException {
         if (titlu == null || titlu.isBlank()) {
             throw new DateInvalideException("Titlul nu poate fi gol");
