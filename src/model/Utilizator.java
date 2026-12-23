@@ -53,7 +53,7 @@ public class Utilizator {
 
     public void vizioneaza(Continut c,Vizionabil v) throws ContinutIndisponibilException {
         if(!abonament.permiteAcces(c)){
-            throw new ContinutIndisponibilException("Ai nevoie de abonament Premium pentru" +c.getTitlu()+".");
+            throw new ContinutIndisponibilException("Ai nevoie de abonament Premium pentru " +c.getTitlu()+".");
         }
         istoric.add(new Vizionare(c,v));
 
