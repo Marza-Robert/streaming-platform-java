@@ -5,12 +5,15 @@ import model.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class CatalogController {
     private Platforma platforma;
+    private Statistici statistici;
 
     public CatalogController(Platforma platforma) {
         this.platforma = platforma;
+        this.statistici = new Statistici(platforma);
     }
 
     public List<Continut> getCatalog() {
@@ -79,6 +82,14 @@ public class CatalogController {
         verificaCamp(gen, "Genul");
         platforma.modificaContinut(id, titlu, transformaInNumar(an, "Anul"), new Gen(gen),
                 descriere, poster, premium);
+    }
+
+    public List<Continut> topDupaNota() {
+        return statistici.topDupaNota(10);
+    }
+
+    public Map<String, Integer> titluriPeGen() {
+        return statistici.titluriPeGen();
     }
 
     // daca sezonul nu exista, il cream

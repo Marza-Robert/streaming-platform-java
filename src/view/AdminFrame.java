@@ -21,6 +21,7 @@ public class AdminFrame extends JFrame {
     private JButton btnModifica = new JButton("Modifica");
     private JButton btnEpisoade = new JButton("Episoade");
     private JButton btnSterge = new JButton("Sterge");
+    private JButton btnStatistici = new JButton("Statistici");
 
     private DefaultTableModel modelTabel;
     private JTable tabel;
@@ -42,6 +43,7 @@ public class AdminFrame extends JFrame {
         btnModifica.addActionListener(e -> modifica());
         btnEpisoade.addActionListener(e -> deschideEpisoade());
         btnSterge.addActionListener(e -> sterge());
+        btnStatistici.addActionListener(e -> deschideStatistici());
 
         afiseaza(controller.getCatalog());
     }
@@ -78,6 +80,7 @@ public class AdminFrame extends JFrame {
         panou.add(btnModifica);
         panou.add(btnEpisoade);
         panou.add(btnSterge);
+        panou.add(btnStatistici);
         return panou;
     }
 
@@ -144,6 +147,11 @@ public class AdminFrame extends JFrame {
         } catch (DateInvalideException e) {
             arataEroare(e.getMessage());
         }
+    }
+
+    private void deschideStatistici() {
+        StatisticiDialog fereastra = new StatisticiDialog(this, controller);
+        fereastra.setVisible(true);
     }
 
     private void sterge() {
