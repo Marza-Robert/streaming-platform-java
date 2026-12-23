@@ -1,10 +1,11 @@
 import com.formdev.flatlaf.FlatDarkLaf;
+import exception.DateInvalideException;
 import model.*;
 
 import javax.swing.*;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws DateInvalideException {
         FlatDarkLaf.setup();   // tema dark, inainte de orice fereastra
 
         Platforma platforma = new Platforma();
@@ -17,9 +18,6 @@ public class Main {
         f.adaugaActor(new Actor("Leonardo DiCaprio", 1974));
         platforma.adaugaContinut(f);
 
-        System.out.println(f.descriere());
-        System.out.println(f.reda());
-
         // serial de test
         Gen drama = new Gen("Drama");
         Serial bb = new Serial(2, "Breaking Bad", 2008, drama,
@@ -30,13 +28,21 @@ public class Main {
         bb.adaugaSezon(s1);
         platforma.adaugaContinut(bb);
 
-        System.out.println(bb.descriere());
-        System.out.println(s1.getEpisoade().get(0).reda());
-
         // polimorfism: filmul si serialul parcurse ca Continut
         for (Continut c : platforma.getCatalog()) {
             System.out.println(c.getTip() + ": " + c);
         }
+
+        // ===== AICI PUI TESTELE =====
+        platforma.adaugaContinut(new Film(3, "Interstellar", 2014, sf, "O calatorie in spatiu.",
+                "postere/interstellar.jpg", false, 169, nolan));
+
+        System.out.println("Titlu 'in': " + platforma.cauta("in"));
+        System.out.println("Titlu 'in' + 2014: " + platforma.cauta("in", 2014));
+        System.out.println("Gen SF: " + platforma.cauta(new Gen("SF")));
+        System.out.println("Seriale: " + platforma.filtreazaDupaTip("Serial"));
+        System.out.println("Titlu 'xyz': " + platforma.cauta("xyz"));
+        // ===== PANA AICI =====
 
         // fereastra de test, o inlocuim mai tarziu cu LoginFrame
         JFrame frame = new JFrame("StreamHub");
