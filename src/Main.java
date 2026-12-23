@@ -1,8 +1,8 @@
 import com.formdev.flatlaf.FlatDarkLaf;
+import controller.CatalogController;
 import exception.DateInvalideException;
 import model.*;
-
-import javax.swing.*;
+import view.AdminFrame;
 
 public class Main {
     public static void main(String[] args) throws DateInvalideException {
@@ -10,16 +10,16 @@ public class Main {
 
         Platforma platforma = new Platforma();
 
-        // film de test
+        // date de test
         Gen sf = new Gen("SF");
+        Gen drama = new Gen("Drama");
         Regizor nolan = new Regizor("Christopher Nolan", 1970);
+
         Film f = new Film(1, "Inception", 2010, sf, "Un hot care fura idei din vise.",
                 "postere/inception.jpg", false, 148, nolan);
         f.adaugaActor(new Actor("Leonardo DiCaprio", 1974));
         platforma.adaugaContinut(f);
 
-        // serial de test
-        Gen drama = new Gen("Drama");
         Serial bb = new Serial(2, "Breaking Bad", 2008, drama,
                 "Un profesor de chimie devine traficant.", "postere/breaking_bad.jpg", true);
         Sezon s1 = new Sezon(1);
@@ -28,28 +28,12 @@ public class Main {
         bb.adaugaSezon(s1);
         platforma.adaugaContinut(bb);
 
-        // polimorfism: filmul si serialul parcurse ca Continut
-        for (Continut c : platforma.getCatalog()) {
-            System.out.println(c.getTip() + ": " + c);
-        }
-
-        // ===== AICI PUI TESTELE =====
         platforma.adaugaContinut(new Film(3, "Interstellar", 2014, sf, "O calatorie in spatiu.",
                 "postere/interstellar.jpg", false, 169, nolan));
 
-        System.out.println("Titlu 'in': " + platforma.cauta("in"));
-        System.out.println("Titlu 'in' + 2014: " + platforma.cauta("in", 2014));
-        System.out.println("Gen SF: " + platforma.cauta(new Gen("SF")));
-        System.out.println("Seriale: " + platforma.filtreazaDupaTip("Serial"));
-        System.out.println("Titlu 'xyz': " + platforma.cauta("xyz"));
-        // ===== PANA AICI =====
-
-        // fereastra de test, o inlocuim mai tarziu cu LoginFrame
-        JFrame frame = new JFrame("StreamHub");
-        frame.setSize(800, 500);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(new JLabel("StreamHub - in lucru", SwingConstants.CENTER));
+        // fereastra de admin
+        CatalogController controller = new CatalogController(platforma);
+        AdminFrame frame = new AdminFrame(controller);
         frame.setVisible(true);
     }
 }
