@@ -44,13 +44,15 @@ public class CatalogController {
     }
 
     public void adaugaFilm(String titlu, String an, String gen, String descriere, String poster,
-                           boolean premium, String durata, String regizor) throws DateInvalideException {
+                           boolean premium, String durata, String regizor,
+                           String actori) throws DateInvalideException {
         verificaCamp(gen, "Genul");
         verificaCamp(regizor, "Regizorul");
         Film f = new Film(platforma.urmatorulId(), titlu, transformaInNumar(an, "Anul"),
                 new Gen(gen), descriere, poster, premium,
-                transformaInNumar(durata, "Durata"), new Regizor(regizor));
+                transformaInNumar(durata, "Durata"), gasesteRegizor(regizor));
         platforma.adaugaContinut(f);
+        puneActori(f, actori);
     }
 
     public void adaugaSerial(String titlu, String an, String gen, String descriere, String poster,
@@ -62,12 +64,14 @@ public class CatalogController {
     }
 
     public void modificaFilm(int id, String titlu, String an, String gen, String descriere, String poster,
-                             boolean premium, String durata, String regizor) throws DateInvalideException {
+                             boolean premium, String durata, String regizor,
+                             String actori) throws DateInvalideException {
         verificaCamp(gen, "Genul");
         verificaCamp(regizor, "Regizorul");
         platforma.modificaContinut(id, titlu, transformaInNumar(an, "Anul"), new Gen(gen),
                 descriere, poster, premium,
-                transformaInNumar(durata, "Durata"), new Regizor(regizor));
+                transformaInNumar(durata, "Durata"), gasesteRegizor(regizor));
+        puneActori((Film) platforma.gasesteDupaId(id), actori);
     }
 
     public void modificaSerial(int id, String titlu, String an, String gen, String descriere, String poster,
@@ -75,6 +79,42 @@ public class CatalogController {
         verificaCamp(gen, "Genul");
         platforma.modificaContinut(id, titlu, transformaInNumar(an, "Anul"), new Gen(gen),
                 descriere, poster, premium);
+    }
+
+    // actori = nume separate prin virgula
+    private void puneActori(Film f, String actori) {
+        List<Actor> lista = new ArrayList<>();
+        for (String nume : actori.split(",")) {
+            if (!nume.isBlank()) {
+                lista.add(gasesteActor(nume.trim()));
+            }
+        }
+        f.golesteActori();
+        for (Actor a : lista) {
+            f.adaugaActor(a);
+        }
+    }
+
+    // daca actorul exista deja in catalog il folosim pe acela
+    private Actor gasesteActor(String nume) {
+        for (Continut c : platforma.filtreazaDupaTip("Film")) {
+            for (Actor a : ((Film) c).getActori()) {
+                if (a.getNume().equalsIgnoreCase(nume)) {
+                    return a;
+                }
+            }
+        }
+        return new Actor(nume);
+    }
+
+    private Regizor gasesteRegizor(String nume) {
+        for (Continut c : platforma.filtreazaDupaTip("Film")) {
+            Regizor r = ((Film) c).getRegizor();
+            if (r.getNume().equalsIgnoreCase(nume.trim())) {
+                return r;
+            }
+        }
+        return new Regizor(nume.trim());
     }
 
     private void verificaCamp(String text, String camp) throws DateInvalideException {
