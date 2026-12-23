@@ -69,6 +69,12 @@ public class Utilizator {
         recenzii.add(r);
         c.adaugaRecenzie(r);
     }
+    public boolean aVazut(Continut c){
+        for(Vizionare v:istoric)
+            if(v.getContinut()==c)
+                return true;
+        return false;
+    }
 
     @Override
     public String toString(){
