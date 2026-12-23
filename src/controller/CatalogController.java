@@ -81,6 +81,32 @@ public class CatalogController {
                 descriere, poster, premium);
     }
 
+    // daca sezonul nu exista, il cream
+    public void adaugaEpisod(Serial serial, String sezon, String titlu,
+                             String durata) throws DateInvalideException {
+        verificaCamp(titlu, "Titlul episodului");
+        int numarSezon = transformaInNumar(sezon, "Sezonul");
+        int minute = transformaInNumar(durata, "Durata");
+        if (numarSezon <= 0 || minute <= 0) {
+            throw new DateInvalideException("Sezonul si durata trebuie sa fie pozitive");
+        }
+
+        Sezon s = serial.gasesteSezon(numarSezon);
+        if (s == null) {
+            s = new Sezon(numarSezon);
+            serial.adaugaSezon(s);
+        }
+        s.adaugaEpisod(new Episod(s.urmatorulNumar(), titlu, minute));
+    }
+
+    // daca sezonul ramane gol, il stergem si pe el
+    public void stergeEpisod(Serial serial, Sezon sezon, Episod episod) {
+        sezon.stergeEpisod(episod);
+        if (sezon.getNumarEpisoade() == 0) {
+            serial.stergeSezon(sezon);
+        }
+    }
+
     // actori = nume separate prin virgula
     private void puneActori(Film f, String actori) {
         List<Actor> lista = new ArrayList<>();
