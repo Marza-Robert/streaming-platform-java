@@ -2,6 +2,7 @@ package view;
 
 import controller.CatalogController;
 import exception.DateInvalideException;
+import model.Actor;
 import model.Continut;
 import model.Film;
 
@@ -22,6 +23,7 @@ public class FormularContinutDialog extends JDialog {
     private JTextField txtDescriere = new JTextField();
     private JTextField txtDurata = new JTextField();
     private JTextField txtRegizor = new JTextField();
+    private JTextField txtActori = new JTextField();
     private JTextField txtPoster = new JTextField();
     private JCheckBox chkPremium = new JCheckBox("Doar Premium");
     private JButton btnPoster = new JButton("Alege poster");
@@ -70,6 +72,8 @@ public class FormularContinutDialog extends JDialog {
         panou.add(txtDurata);
         panou.add(new JLabel("Regizor:"));
         panou.add(txtRegizor);
+        panou.add(new JLabel("Actori (cu virgula intre ei):"));
+        panou.add(txtActori);
         panou.add(btnPoster);
         panou.add(txtPoster);
         panou.add(new JLabel("Abonament:"));
@@ -98,14 +102,23 @@ public class FormularContinutDialog extends JDialog {
             Film f = (Film) deModificat;
             txtDurata.setText("" + f.getDurata());
             txtRegizor.setText(f.getRegizor().getNume());
+            String actori = "";
+            for (Actor a : f.getActori()) {
+                if (!actori.isEmpty()) {
+                    actori = actori + ", ";
+                }
+                actori = actori + a.getNume();
+            }
+            txtActori.setText(actori);
         }
     }
 
-    // serialul nu are durata si regizor
+    // serialul nu are durata, regizor si actori
     private void schimbaTip() {
         boolean esteFilm = cmbTip.getSelectedItem().equals("Film");
         txtDurata.setEnabled(esteFilm);
         txtRegizor.setEnabled(esteFilm);
+        txtActori.setEnabled(esteFilm);
     }
 
     // copiaza imaginea aleasa in folderul "postere" din proiect
@@ -137,16 +150,18 @@ public class FormularContinutDialog extends JDialog {
         boolean premium = chkPremium.isSelected();
         String durata = txtDurata.getText();
         String regizor = txtRegizor.getText();
+        String actori = txtActori.getText();
         boolean esteFilm = cmbTip.getSelectedItem().equals("Film");
 
         try {
             if (deModificat == null && esteFilm) {
-                controller.adaugaFilm(titlu, an, gen, descriere, poster, premium, durata, regizor);
+                controller.adaugaFilm(titlu, an, gen, descriere, poster, premium,
+                        durata, regizor, actori);
             } else if (deModificat == null) {
                 controller.adaugaSerial(titlu, an, gen, descriere, poster, premium);
             } else if (esteFilm) {
                 controller.modificaFilm(deModificat.getId(), titlu, an, gen, descriere, poster,
-                        premium, durata, regizor);
+                        premium, durata, regizor, actori);
             } else {
                 controller.modificaSerial(deModificat.getId(), titlu, an, gen, descriere, poster, premium);
             }

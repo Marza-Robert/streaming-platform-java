@@ -32,11 +32,17 @@ public class Film extends Continut implements Vizionabil {
         return actori;
     }
 
-
-
     public void adaugaActor(Actor a) {
         actori.add(a);
         a.adaugaFilm(this);   // si actorul stie ca a jucat in film
+    }
+
+    // scoate toti actorii, folosit la modificarea filmului
+    public void golesteActori() {
+        for (Actor a : actori) {
+            a.stergeFilm(this);
+        }
+        actori.clear();
     }
 
     // din Continut

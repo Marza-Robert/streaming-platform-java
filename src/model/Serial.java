@@ -20,6 +20,20 @@ public class Serial extends Continut {
         sezoane.add(s);
     }
 
+    public void stergeSezon(Sezon s) {
+        sezoane.remove(s);
+    }
+
+    // intoarce null daca sezonul nu exista
+    public Sezon gasesteSezon(int numar) {
+        for (Sezon s : sezoane) {
+            if (s.getNumar() == numar) {
+                return s;
+            }
+        }
+        return null;
+    }
+
     public int getNumarTotalEpisoade() {
         int total = 0;
         for (Sezon s : sezoane) {

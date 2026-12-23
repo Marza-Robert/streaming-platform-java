@@ -16,6 +16,18 @@ public class Sezon {
         episoade.add(e);
     }
 
+    public void stergeEpisod(Episod e) {
+        episoade.remove(e);
+    }
+
+    // numarul ultimului episod + 1
+    public int urmatorulNumar() {
+        if (episoade.isEmpty()) {
+            return 1;
+        }
+        return episoade.get(episoade.size() - 1).getNumar() + 1;
+    }
+
     public int getNumarEpisoade() {
         return episoade.size();
     }

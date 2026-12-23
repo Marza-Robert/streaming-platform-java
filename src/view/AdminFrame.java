@@ -3,6 +3,7 @@ package view;
 import controller.CatalogController;
 import exception.DateInvalideException;
 import model.Continut;
+import model.Serial;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -18,6 +19,7 @@ public class AdminFrame extends JFrame {
     private JButton btnCauta = new JButton("Cauta");
     private JButton btnAdauga = new JButton("Adauga");
     private JButton btnModifica = new JButton("Modifica");
+    private JButton btnEpisoade = new JButton("Episoade");
     private JButton btnSterge = new JButton("Sterge");
 
     private DefaultTableModel modelTabel;
@@ -38,6 +40,7 @@ public class AdminFrame extends JFrame {
         btnCauta.addActionListener(e -> cauta());
         btnAdauga.addActionListener(e -> adauga());
         btnModifica.addActionListener(e -> modifica());
+        btnEpisoade.addActionListener(e -> deschideEpisoade());
         btnSterge.addActionListener(e -> sterge());
 
         afiseaza(controller.getCatalog());
@@ -73,6 +76,7 @@ public class AdminFrame extends JFrame {
         JPanel panou = new JPanel(new FlowLayout(FlowLayout.LEFT));
         panou.add(btnAdauga);
         panou.add(btnModifica);
+        panou.add(btnEpisoade);
         panou.add(btnSterge);
         return panou;
     }
@@ -117,6 +121,26 @@ public class AdminFrame extends JFrame {
             FormularContinutDialog formular = new FormularContinutDialog(this, controller, c);
             formular.setVisible(true);
             cauta();
+        } catch (DateInvalideException e) {
+            arataEroare(e.getMessage());
+        }
+    }
+
+    private void deschideEpisoade() {
+        int rand = tabel.getSelectedRow();
+        if (rand == -1) {
+            arataEroare("Selecteaza un serial din tabel");
+            return;
+        }
+        int id = (int) modelTabel.getValueAt(rand, 0);
+        try {
+            Continut c = controller.gaseste(id);
+            if (!(c instanceof Serial)) {
+                arataEroare("Doar serialele au episoade");
+                return;
+            }
+            EpisoadeDialog fereastra = new EpisoadeDialog(this, controller, (Serial) c);
+            fereastra.setVisible(true);
         } catch (DateInvalideException e) {
             arataEroare(e.getMessage());
         }

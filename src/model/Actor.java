@@ -11,8 +11,18 @@ public class Actor extends Persoana {
         filme = new ArrayList<>();
     }
 
+    // cand nu stim anul nasterii
+    public Actor(String nume) {
+        super(nume);
+        filme = new ArrayList<>();
+    }
+
     public void adaugaFilm(Film f) {
         filme.add(f);
+    }
+
+    public void stergeFilm(Film f) {
+        filme.remove(f);
     }
 
     public List<Film> getFilme() {
