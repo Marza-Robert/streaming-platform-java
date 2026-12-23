@@ -1,4 +1,5 @@
 import com.formdev.flatlaf.FlatDarkLaf;
+import controller.CatalogController;
 import exception.DateInvalideException;
 import model.*;
 
@@ -37,11 +38,18 @@ public class Main {
         platforma.adaugaContinut(new Film(3, "Interstellar", 2014, sf, "O calatorie in spatiu.",
                 "postere/interstellar.jpg", false, 169, nolan));
 
-        System.out.println("Titlu 'in': " + platforma.cauta("in"));
-        System.out.println("Titlu 'in' + 2014: " + platforma.cauta("in", 2014));
-        System.out.println("Gen SF: " + platforma.cauta(new Gen("SF")));
-        System.out.println("Seriale: " + platforma.filtreazaDupaTip("Serial"));
-        System.out.println("Titlu 'xyz': " + platforma.cauta("xyz"));
+        CatalogController controller = new CatalogController(platforma);
+        System.out.println("Toate cu 'in': " + controller.cauta("in", "", "Toate"));
+        System.out.println("Filme din 2014: " + controller.cauta("", "2014", "Film"));
+
+        controller.sterge(3);
+        System.out.println("Titluri ramase: " + controller.getCatalog().size());
+
+        try {
+            controller.cauta("in", "abc", "Toate");
+        } catch (DateInvalideException e) {
+            System.out.println("Eroare: " + e.getMessage());
+        }
         // ===== PANA AICI =====
 
         // fereastra de test, o inlocuim mai tarziu cu LoginFrame
