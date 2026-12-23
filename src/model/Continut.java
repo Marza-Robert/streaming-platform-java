@@ -1,4 +1,6 @@
 package model;
+import java.util.List;
+import java.util.ArrayList;
 
 public abstract class Continut {
     private int id;
@@ -8,6 +10,7 @@ public abstract class Continut {
     private String descriereScurta;
     private String poster;
     private boolean doarPremium;
+    private List<Recenzie> recenzii=new ArrayList<>();
 
     public int getId() {
         return id;
@@ -76,7 +79,23 @@ public abstract class Continut {
 
     public abstract String descriere();
     public abstract String getTip();
-
+    public void adaugaRecenzie(Recenzie r){
+        recenzii.add(r);
+    }
+    public List<Recenzie> getRecenzii(){
+        return recenzii;
+    }
+    public double getNotaMedie(){
+        if(recenzii.isEmpty())
+            return 0;
+        double suma=0;
+        int c=0;
+        for(Recenzie r:recenzii){
+            suma=suma+r.getNota();
+            c++;
+        }
+        return suma/c;
+    }
     @Override
     public String toString(){
         return titlu + " (" + an + ")";
