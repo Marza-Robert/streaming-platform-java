@@ -1,5 +1,6 @@
 package model;
 import exception.ContinutIndisponibilException;
+import exception.NotaInvalidaException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +11,7 @@ public class Utilizator {
     private Preferinte preferinte=new Preferinte();
     private List<Continut> watchlist=new ArrayList<>();
     private List<Vizionare> istoric=new ArrayList<>();
+    private List<Recenzie> recenzii=new ArrayList<>();
 
     public Utilizator(String username , Abonament abonament){
         this.username=username;
@@ -40,7 +42,9 @@ public class Utilizator {
     public List<Vizionare> getIstoric(){
         return this.istoric;
     }
-
+    public List<Recenzie> getRecenzii(){
+        return recenzii;
+    }
     public void adaugaInWatchlist(Continut c)
     {
         if(!watchlist.contains(c))
@@ -51,12 +55,19 @@ public class Utilizator {
         watchlist.remove(c);
     }
 
+
     public void vizioneaza(Continut c,Vizionabil v) throws ContinutIndisponibilException {
         if(!abonament.permiteAcces(c)){
-            throw new ContinutIndisponibilException("Ai nevoie de abonament Premium pentru" +c.getTitlu()+".");
+            throw new ContinutIndisponibilException("Ai nevoie de abonament Premium pentru " +c.getTitlu()+".");
         }
         istoric.add(new Vizionare(c,v));
 
+    }
+
+    public void scrieRecenzie(Continut c,int nota,String comentariu)throws NotaInvalidaException {
+        Recenzie r=new Recenzie(this,c,nota,comentariu);
+        recenzii.add(r);
+        c.adaugaRecenzie(r);
     }
 
     @Override
