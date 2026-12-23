@@ -31,14 +31,38 @@ public class Platforma {
     }
 
     // modifica datele comune (film sau serial)
-    public void modificaContinut(int id, String titlu, int an, Gen gen,
-                                 boolean doarPremium) throws DateInvalideException {
+    public void modificaContinut(int id, String titlu, int an, Gen gen, String descriere,
+                                 String poster, boolean doarPremium) throws DateInvalideException {
         Continut c = gasesteDupaId(id);
         verificaDate(titlu, an);
         c.setTitlu(titlu);
         c.setAn(an);
         c.setGen(gen);
+        c.setDescriereScurta(descriere);
+        c.setPoster(poster);
         c.setDoarPremium(doarPremium);
+    }
+
+    // modifica un film: datele comune + durata si regizorul
+    public void modificaContinut(int id, String titlu, int an, Gen gen, String descriere,
+                                 String poster, boolean doarPremium,
+                                 int durata, Regizor regizor) throws DateInvalideException {
+        verificaDurata(durata);
+        modificaContinut(id, titlu, an, gen, descriere, poster, doarPremium);
+        Film f = (Film) gasesteDupaId(id);
+        f.setDurata(durata);
+        f.setRegizor(regizor);
+    }
+
+    // cel mai mare id din catalog + 1
+    public int urmatorulId() {
+        int maxim = 0;
+        for (int id : catalog.keySet()) {
+            if (id > maxim) {
+                maxim = id;
+            }
+        }
+        return maxim + 1;
     }
 
     public void stergeContinut(int id) throws DateInvalideException {

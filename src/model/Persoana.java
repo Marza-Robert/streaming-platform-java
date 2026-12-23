@@ -8,7 +8,9 @@ public abstract class Persoana {
         this.nume = nume;
         this.anNastere = anNastere;
     }
-
+    public Persoana(String nume) {
+        this.nume = nume;
+    }
     public String getNume() {
         return nume;
     }
