@@ -31,16 +31,8 @@ public class Main {
         platforma.adaugaContinut(new Film(3, "Interstellar", 2014, sf, "O calatorie in spatiu.",
                 "postere/interstellar.jpg", false, 169, nolan));
 
-        CatalogController controller = new CatalogController(platforma);
-
-        // test adaugare si modificare
-        controller.adaugaFilm("Dune", "2021", "SF", "Lupta pentru planeta Arrakis.", "",
-                false, "155", "Denis Villeneuve");
-        controller.modificaFilm(4, "Dune", "2021", "SF", "Lupta pentru planeta Arrakis.", "",
-                true, "160", "Denis Villeneuve");
-        System.out.println(controller.gaseste(4).descriere());
-
         // fereastra de admin
+        CatalogController controller = new CatalogController(platforma);
         AdminFrame frame = new AdminFrame(controller);
         frame.setVisible(true);
     }

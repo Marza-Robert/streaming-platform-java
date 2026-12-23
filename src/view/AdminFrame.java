@@ -16,6 +16,8 @@ public class AdminFrame extends JFrame {
     private JTextField txtAn = new JTextField(5);
     private JComboBox<String> cmbTip = new JComboBox<>(new String[]{"Toate", "Film", "Serial"});
     private JButton btnCauta = new JButton("Cauta");
+    private JButton btnAdauga = new JButton("Adauga");
+    private JButton btnModifica = new JButton("Modifica");
     private JButton btnSterge = new JButton("Sterge");
 
     private DefaultTableModel modelTabel;
@@ -34,6 +36,8 @@ public class AdminFrame extends JFrame {
         add(creeazaPanouButoane(), BorderLayout.SOUTH);
 
         btnCauta.addActionListener(e -> cauta());
+        btnAdauga.addActionListener(e -> adauga());
+        btnModifica.addActionListener(e -> modifica());
         btnSterge.addActionListener(e -> sterge());
 
         afiseaza(controller.getCatalog());
@@ -67,6 +71,8 @@ public class AdminFrame extends JFrame {
 
     private JPanel creeazaPanouButoane() {
         JPanel panou = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panou.add(btnAdauga);
+        panou.add(btnModifica);
         panou.add(btnSterge);
         return panou;
     }
@@ -88,6 +94,29 @@ public class AdminFrame extends JFrame {
         try {
             String tip = (String) cmbTip.getSelectedItem();
             afiseaza(controller.cauta(txtTitlu.getText(), txtAn.getText(), tip));
+        } catch (DateInvalideException e) {
+            arataEroare(e.getMessage());
+        }
+    }
+
+    private void adauga() {
+        FormularContinutDialog formular = new FormularContinutDialog(this, controller, null);
+        formular.setVisible(true);   // asteapta pana se inchide formularul
+        cauta();   // reincarca tabelul
+    }
+
+    private void modifica() {
+        int rand = tabel.getSelectedRow();
+        if (rand == -1) {
+            arataEroare("Selecteaza un titlu din tabel");
+            return;
+        }
+        int id = (int) modelTabel.getValueAt(rand, 0);
+        try {
+            Continut c = controller.gaseste(id);
+            FormularContinutDialog formular = new FormularContinutDialog(this, controller, c);
+            formular.setVisible(true);
+            cauta();
         } catch (DateInvalideException e) {
             arataEroare(e.getMessage());
         }
