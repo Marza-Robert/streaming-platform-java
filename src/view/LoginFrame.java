@@ -42,10 +42,21 @@ public class LoginFrame extends JFrame{
             cmbUtilizatori.addItem(u);
         }
         btnAdmin.addActionListener(e -> deschideAdmin());
+        btnIntra.addActionListener(e -> intra());
     }
     private void deschideAdmin() {
         AdminFrame admin = new AdminFrame(catalogController);
         admin.setVisible(true);
+        dispose();
+    }
+    private void intra() {
+        Utilizator u = (Utilizator) cmbUtilizatori.getSelectedItem();
+        if (u == null) {
+            JOptionPane.showMessageDialog(this, "Alege un utilizator.");
+            return;
+        }
+        UtilizatorFrame frame = new UtilizatorFrame(u, utilizatorController, catalogController);
+        frame.setVisible(true);
         dispose();
     }
 
