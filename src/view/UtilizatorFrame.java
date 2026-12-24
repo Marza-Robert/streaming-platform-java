@@ -29,6 +29,7 @@ public class UtilizatorFrame extends JFrame{
     private DefaultListModel<String> modelIstoric = new DefaultListModel<>();
     private JList<String> listaIstoric = new JList<>(modelIstoric);
     private JTextArea txtDetalii = new JTextArea();
+    private JButton btnIesire = new JButton("Iesire din cont");
 
     public UtilizatorFrame(Utilizator utilizator, UtilizatorController utilizatorController, CatalogController catalogController) {
         this.utilizator = utilizator;
@@ -51,6 +52,8 @@ public class UtilizatorFrame extends JFrame{
         jos.add(btnVizioneaza);
         jos.add(btnRecenzie);
         jos.add(btnWatchlist);
+        jos.add(btnIesire);
+        btnIesire.addActionListener(e -> iesire());
         add(jos, BorderLayout.SOUTH);
         txtDetalii.setEditable(false);
         txtDetalii.setLineWrap(true);
@@ -201,5 +204,10 @@ public class UtilizatorFrame extends JFrame{
 
         txtDetalii.setText(text);
         txtDetalii.setCaretPosition(0);
+    }
+    private void iesire() {
+        LoginFrame login = new LoginFrame(utilizatorController, catalogController);
+        login.setVisible(true);
+        dispose();
     }
 }

@@ -6,6 +6,8 @@ import model.Utilizator;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 
 public class LoginFrame extends JFrame{
@@ -45,8 +47,15 @@ public class LoginFrame extends JFrame{
     }
     private void deschideAdmin() {
         AdminFrame admin = new AdminFrame(catalogController);
+        admin.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        admin.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent e) {
+                LoginFrame.this.setVisible(true);
+            }
+        });
         admin.setVisible(true);
-        dispose();
+        setVisible(false);
     }
     private void intra() {
         Utilizator u = (Utilizator) cmbUtilizatori.getSelectedItem();
@@ -69,4 +78,5 @@ public class LoginFrame extends JFrame{
             cmbUtilizatori.addItem(u);
         }
     }
+
 }
