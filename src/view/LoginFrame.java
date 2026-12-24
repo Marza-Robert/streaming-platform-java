@@ -38,11 +38,10 @@ public class LoginFrame extends JFrame{
         add(sus,BorderLayout.CENTER);
         add(jos,BorderLayout.SOUTH);
 
-        for(Utilizator u:utilizatorController.getUtilizatori()){
-            cmbUtilizatori.addItem(u);
-        }
+        incarcaUtilizatori();
         btnAdmin.addActionListener(e -> deschideAdmin());
         btnIntra.addActionListener(e -> intra());
+        btnContNou.addActionListener(e -> deschideContNou());
     }
     private void deschideAdmin() {
         AdminFrame admin = new AdminFrame(catalogController);
@@ -59,5 +58,15 @@ public class LoginFrame extends JFrame{
         frame.setVisible(true);
         dispose();
     }
-
+    private void deschideContNou() {
+        ContNouDialog dialog = new ContNouDialog(this, utilizatorController, catalogController);
+        dialog.setVisible(true);
+        incarcaUtilizatori();
+    }
+    private void incarcaUtilizatori() {
+        cmbUtilizatori.removeAllItems();
+        for (Utilizator u : utilizatorController.getUtilizatori()) {
+            cmbUtilizatori.addItem(u);
+        }
+    }
 }
