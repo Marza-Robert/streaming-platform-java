@@ -1,0 +1,46 @@
+package view;
+
+import controller.CatalogController;
+import controller.UtilizatorController;
+import model.Utilizator;
+
+import javax.swing.*;
+import java.awt.*;
+
+
+public class LoginFrame extends JFrame{
+    private UtilizatorController utilizatorController;
+    private CatalogController catalogController;
+
+    private JComboBox<Utilizator> cmbUtilizatori=new JComboBox<>();
+    private JButton btnIntra=new JButton("Intra");
+    private JButton btnContNou=new JButton("Cont Nou");
+    private JButton btnAdmin=new JButton("Admin");
+
+    public LoginFrame(UtilizatorController utilizatorController,CatalogController catalogController){
+        this.utilizatorController = utilizatorController;
+        this.catalogController = catalogController;
+
+        setTitle("StreamHub - Login");
+        setSize(400,200);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JPanel sus=new JPanel(new FlowLayout());
+        sus.add(new JLabel("Utilizator:"));
+        sus.add(cmbUtilizatori);
+
+        JPanel jos=new JPanel(new FlowLayout());
+        jos.add(btnIntra);
+        jos.add(btnContNou);
+        jos.add(btnAdmin);
+
+        add(sus,BorderLayout.CENTER);
+        add(jos,BorderLayout.SOUTH);
+
+        for(Utilizator u:utilizatorController.getUtilizatori()){
+            cmbUtilizatori.addItem(u);
+        }
+
+    }
+}
