@@ -13,6 +13,7 @@ import java.util.List;
 public class CatalogPanel extends JPanel {
     private CatalogController controller;
     private CardContinut cardSelectat;   // null = nu e ales nimic
+    private Runnable laSelectare;
 
     private JTextField txtTitlu = new JTextField(15);
     private JTextField txtAn = new JTextField(5);
@@ -73,6 +74,7 @@ public class CatalogPanel extends JPanel {
         }
         cardSelectat = card;
         cardSelectat.seteazaSelectat(true);
+        anunta();
     }
 
     public void cauta() {
@@ -90,5 +92,14 @@ public class CatalogPanel extends JPanel {
             return null;
         }
         return cardSelectat.getContinut();
+    }
+    public void setLaSelectare(Runnable laSelectare) {
+        this.laSelectare = laSelectare;
+    }
+
+    private void anunta() {
+        if (laSelectare != null) {
+            laSelectare.run();
+        }
     }
 }
