@@ -1,8 +1,11 @@
 package model;
 
+import exception.ContinutIndisponibilException;
 import exception.DateInvalideException;
+import exception.NotaInvalidaException;
 
-// datele de exemplu cu care porneste aplicatia
+import java.time.LocalDate;
+
 public class DateInitiale {
 
     public static void incarcaCatalog(Platforma platforma) throws DateInvalideException {
@@ -16,7 +19,6 @@ public class DateInitiale {
         Regizor nolan = new Regizor("Christopher Nolan", 1970);
         Regizor villeneuve = new Regizor("Denis Villeneuve", 1967);
 
-        // ----- filme -----
         Film inception = new Film(1, "Inception", 2010, sf, "Un hot care fura idei din vise.",
                 "postere/inception.jpg", false, 148, nolan);
         inception.adaugaActor(new Actor("Leonardo DiCaprio", 1974));
@@ -67,7 +69,6 @@ public class DateInitiale {
                 "postere/coco.jpg", false, 105, new Regizor("Lee Unkrich", 1967));
         platforma.adaugaContinut(coco);
 
-        // ----- seriale -----
         Serial breakingBad = new Serial(2, "Breaking Bad", 2008, drama, "Un profesor de chimie devine traficant.",
                 "postere/breaking_bad.jpg", true);
         Sezon bb1 = new Sezon(1);
@@ -102,5 +103,59 @@ public class DateInitiale {
         office1.adaugaEpisod(new Episod(2, "Diversity Day", 22));
         theOffice.adaugaSezon(office1);
         platforma.adaugaContinut(theOffice);
+    }
+
+    public static void incarcaUtilizatori(Platforma platforma) throws DateInvalideException,
+            NotaInvalidaException, ContinutIndisponibilException {
+        Film inception = (Film) platforma.gasesteDupaId(1);
+        Film interstellar = (Film) platforma.gasesteDupaId(3);
+        Film dune = (Film) platforma.gasesteDupaId(5);
+        Film parasite = (Film) platforma.gasesteDupaId(7);
+        Film gladiator = (Film) platforma.gasesteDupaId(9);
+        Film coco = (Film) platforma.gasesteDupaId(11);
+        Serial breakingBad = (Serial) platforma.gasesteDupaId(2);
+        Serial theOffice = (Serial) platforma.gasesteDupaId(14);
+
+        Utilizator ana = adaugaUtilizator(platforma, "ana", TipAbonament.PREMIUM, 50, "SF");
+        ana.vizioneaza(inception, inception);
+        ana.vizioneaza(dune, dune);
+        ana.vizioneaza(breakingBad, breakingBad.gasesteSezon(1).getEpisoade().get(0));
+        ana.scrieRecenzie(inception, 9, "Foarte bun");
+        ana.scrieRecenzie(breakingBad, 10, "Cel mai bun serial");
+        ana.adaugaInWatchlist(interstellar);
+
+        Utilizator mihai = adaugaUtilizator(platforma, "mihai", TipAbonament.BASIC, 30, "SF");
+        mihai.vizioneaza(inception, inception);
+        mihai.vizioneaza(interstellar, interstellar);
+        mihai.scrieRecenzie(inception, 8, "Complicat, dar bun");
+        mihai.scrieRecenzie(interstellar, 9, "Muzica superba");
+        mihai.adaugaInWatchlist(gladiator);
+
+        Utilizator ioana = adaugaUtilizator(platforma, "ioana", TipAbonament.PREMIUM, 50, "Drama");
+        ioana.vizioneaza(breakingBad, breakingBad.gasesteSezon(1).getEpisoade().get(0));
+        ioana.vizioneaza(breakingBad, breakingBad.gasesteSezon(1).getEpisoade().get(1));
+        ioana.vizioneaza(parasite, parasite);
+        ioana.scrieRecenzie(breakingBad, 9, "Nu te poti opri din el");
+        ioana.scrieRecenzie(parasite, 9, "Final neasteptat");
+
+        Utilizator andrei = adaugaUtilizator(platforma, "andrei", TipAbonament.BASIC, 30, "Comedie");
+        andrei.vizioneaza(theOffice, theOffice.gasesteSezon(1).getEpisoade().get(0));
+        andrei.vizioneaza(theOffice, theOffice.gasesteSezon(1).getEpisoade().get(1));
+        andrei.scrieRecenzie(theOffice, 8, "Foarte amuzant");
+        andrei.adaugaInWatchlist(coco);
+
+        Utilizator elena = adaugaUtilizator(platforma, "elena", TipAbonament.PREMIUM, 50, "Actiune");
+        elena.vizioneaza(gladiator, gladiator);
+        elena.vizioneaza(coco, coco);
+        elena.scrieRecenzie(coco, 10, "Am plans la final");
+        elena.scrieRecenzie(gladiator, 7, "Bun, dar lung");
+    }
+
+    private static Utilizator adaugaUtilizator(Platforma platforma, String username, TipAbonament tip,
+                                               double pret, String gen) throws DateInvalideException {
+        Utilizator u = new Utilizator(username, new Abonament(tip, pret, LocalDate.now().plusMonths(1)));
+        u.getPreferinte().adaugaGen(new Gen(gen));
+        platforma.adaugaUtilizator(u);
+        return u;
     }
 }
