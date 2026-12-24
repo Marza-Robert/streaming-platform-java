@@ -1,5 +1,6 @@
 package model;
 import exception.ContinutIndisponibilException;
+import exception.DateInvalideException;
 import exception.NotaInvalidaException;
 
 import java.util.ArrayList;
@@ -64,7 +65,16 @@ public class Utilizator {
 
     }
 
-    public void scrieRecenzie(Continut c,int nota,String comentariu)throws NotaInvalidaException {
+    public boolean areRecenzie(Continut c){
+        for(Recenzie r:recenzii)
+            if(r.getContinut()==c)
+                return true;
+        return false;
+    }
+
+    public void scrieRecenzie(Continut c,int nota,String comentariu)throws NotaInvalidaException, DateInvalideException {
+        if(areRecenzie(c))
+            throw new DateInvalideException("Ai scris deja o recenzie la "+c.getTitlu()+".");
         Recenzie r=new Recenzie(this,c,nota,comentariu);
         recenzii.add(r);
         c.adaugaRecenzie(r);

@@ -3,6 +3,7 @@ package view;
 import controller.CatalogController;
 import controller.UtilizatorController;
 import exception.ContinutIndisponibilException;
+import exception.DateInvalideException;
 import exception.NotaInvalidaException;
 import model.*;
 
@@ -143,7 +144,7 @@ public class UtilizatorFrame extends JFrame{
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Nota trebuie sa fie un numar.", "Eroare",
                     JOptionPane.ERROR_MESSAGE);
-        } catch (NotaInvalidaException e) {
+        }catch (NotaInvalidaException | DateInvalideException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Eroare", JOptionPane.ERROR_MESSAGE);
         }
     }

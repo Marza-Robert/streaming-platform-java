@@ -66,6 +66,7 @@ public class CatalogPanel extends JPanel {
         }
         grila.revalidate();
         grila.repaint();
+        anunta();
     }
 
     private void selecteaza(CardContinut card) {
