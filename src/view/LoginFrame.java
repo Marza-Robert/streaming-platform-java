@@ -41,6 +41,12 @@ public class LoginFrame extends JFrame{
         for(Utilizator u:utilizatorController.getUtilizatori()){
             cmbUtilizatori.addItem(u);
         }
-
+        btnAdmin.addActionListener(e -> deschideAdmin());
     }
+    private void deschideAdmin() {
+        AdminFrame admin = new AdminFrame(catalogController);
+        admin.setVisible(true);
+        dispose();
+    }
+
 }
