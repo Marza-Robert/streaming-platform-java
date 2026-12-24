@@ -40,7 +40,7 @@ public class UtilizatorController {
     public void vizioneaza(Utilizator u,Continut c,Vizionabil v)throws ContinutIndisponibilException {
         u.vizioneaza(c,v);
     }
-    public void scrieRecenzie(Utilizator u,Continut c,int nota,String comentariu)throws NotaInvalidaException {
+    public void scrieRecenzie(Utilizator u,Continut c,int nota,String comentariu) throws NotaInvalidaException, DateInvalideException {
         u.scrieRecenzie(c,nota,comentariu);
     }
     public void adaugaInWatchlist(Utilizator u,Continut c){
