@@ -39,4 +39,5 @@ public class Recomandator {
         else
             return rezultat;
     }
+
 }
