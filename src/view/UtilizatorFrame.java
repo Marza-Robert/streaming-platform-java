@@ -1,6 +1,7 @@
 package view;
 import controller.CatalogController;
 import controller.UtilizatorController;
+import exception.NotaInvalidaException;
 import model.Continut;
 import model.Utilizator;
 import exception.ContinutIndisponibilException;
@@ -39,6 +40,7 @@ public class UtilizatorFrame extends JFrame{
 
         btnWatchlist.addActionListener(e -> adaugaInWatchlist());
         btnVizioneaza.addActionListener(e -> vizioneaza());
+        btnRecenzie.addActionListener(e -> scrieRecenzie());
     }
     private void adaugaInWatchlist() {
         Continut c = catalogPanel.getSelectat();
@@ -80,6 +82,34 @@ public class UtilizatorFrame extends JFrame{
             utilizatorController.vizioneaza(utilizator, c, v);
             JOptionPane.showMessageDialog(this, v.reda());
         } catch (ContinutIndisponibilException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Eroare", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    private void scrieRecenzie() {
+        Continut c = catalogPanel.getSelectat();
+        if (c == null) {
+            JOptionPane.showMessageDialog(this, "Alege un titlu din catalog.");
+            return;
+        }
+
+        JTextField txtNota = new JTextField();
+        JTextField txtComentariu = new JTextField();
+        Object[] campuri = {"Nota (1-10):", txtNota, "Comentariu:", txtComentariu};
+        int raspuns = JOptionPane.showConfirmDialog(this, campuri, c.getTitlu(),
+                JOptionPane.OK_CANCEL_OPTION);
+        if (raspuns != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        try {
+            int nota = Integer.parseInt(txtNota.getText().trim());
+            utilizatorController.scrieRecenzie(utilizator, c, nota, txtComentariu.getText());
+            JOptionPane.showMessageDialog(this, "Recenzia a fost salvata.");
+            catalogPanel.cauta();
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Nota trebuie sa fie un numar.", "Eroare",
+                    JOptionPane.ERROR_MESSAGE);
+        } catch (NotaInvalidaException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Eroare", JOptionPane.ERROR_MESSAGE);
         }
     }
