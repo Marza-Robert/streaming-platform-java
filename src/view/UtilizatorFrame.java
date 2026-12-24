@@ -27,13 +27,14 @@ public class UtilizatorFrame extends JFrame{
     private JList<Continut> listaRecomandari = new JList<>(modelRecomandari);
     private DefaultListModel<String> modelIstoric = new DefaultListModel<>();
     private JList<String> listaIstoric = new JList<>(modelIstoric);
+    private JTextArea txtDetalii = new JTextArea();
 
     public UtilizatorFrame(Utilizator utilizator, UtilizatorController utilizatorController, CatalogController catalogController) {
         this.utilizator = utilizator;
         this.utilizatorController = utilizatorController;
         this.catalogController = catalogController;
         setTitle("StreamHub - " + utilizator.getUsername());
-        setSize(1100, 700);
+        setSize(1200, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         catalogPanel = new CatalogPanel(catalogController);
@@ -50,6 +51,16 @@ public class UtilizatorFrame extends JFrame{
         jos.add(btnRecenzie);
         jos.add(btnWatchlist);
         add(jos, BorderLayout.SOUTH);
+        txtDetalii.setEditable(false);
+        txtDetalii.setLineWrap(true);
+        txtDetalii.setWrapStyleWord(true);
+        JScrollPane dreapta = new JScrollPane(txtDetalii);
+        dreapta.setPreferredSize(new Dimension(280, 0));
+        dreapta.setBorder(BorderFactory.createTitledBorder("Detalii"));
+        add(dreapta, BorderLayout.EAST);
+
+        catalogPanel.setLaSelectare(() -> afiseazaDetalii(catalogPanel.getSelectat()));
+        afiseazaDetalii(null);
 
         btnWatchlist.addActionListener(e -> adaugaInWatchlist());
         btnVizioneaza.addActionListener(e -> vizioneaza());
@@ -128,6 +139,7 @@ public class UtilizatorFrame extends JFrame{
             reincarca();
             JOptionPane.showMessageDialog(this, "Recenzia a fost salvata.");
             catalogPanel.cauta();
+            afiseazaDetalii(c);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Nota trebuie sa fie un numar.", "Eroare",
                     JOptionPane.ERROR_MESSAGE);
@@ -165,5 +177,28 @@ public class UtilizatorFrame extends JFrame{
         }
         utilizatorController.scoateDinWatchlist(utilizator, c);
         reincarca();
+    }
+    private void afiseazaDetalii(Continut c) {
+        if (c == null) {
+            txtDetalii.setText("Alege un titlu din catalog.");
+            return;
+        }
+
+        String text = c.descriere() + "\n\n" + c.getDescriereScurta();
+        if (c.isDoarPremium()) {
+            text = text + "\n\nDoar pentru abonamentul Premium.";
+        }
+
+        if (c.getRecenzii().isEmpty()) {
+            text = text + "\n\nNu are recenzii inca.";
+        } else {
+            text = text + "\n\nNota medie: " + String.format("%.1f", c.getNotaMedie()) + "\n\nRecenzii:";
+            for (Recenzie r : c.getRecenzii()) {
+                text = text + "\n\n" + r.getUtilizator() + " - " + r.getNota() + "/10\n" + r.getComentariu();
+            }
+        }
+
+        txtDetalii.setText(text);
+        txtDetalii.setCaretPosition(0);
     }
 }
