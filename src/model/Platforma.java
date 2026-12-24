@@ -9,7 +9,8 @@ import java.util.List;
 import java.util.Map;
 
 public class Platforma {
-    private Map<Integer, Continut> catalog;   // cheia = id-ul continutului
+    private Map<Integer, Continut> catalog;// cheia = id-ul continutului
+    private List<Utilizator> utilizatori=new ArrayList<>();
 
     public Platforma() {
         catalog = new HashMap<>();
@@ -98,6 +99,22 @@ public class Platforma {
             }
         }
         return rezultat;
+    }
+
+    public List<Utilizator> getUtilizatori(){
+        return utilizatori;
+    }
+
+    public void adaugaUtilizator(Utilizator u)throws DateInvalideException{
+        if(utilizatori.contains(u))
+            throw new DateInvalideException("Contul deja exista");
+        if(u.getUsername()==null || u.getUsername().isBlank())
+            throw new DateInvalideException("Username-ul nu este completat");
+        for(Utilizator k:utilizatori)
+            if(k.getUsername().equals(u.getUsername()))
+                throw new DateInvalideException("Exista deja acest Username");
+        utilizatori.add(u);
+
     }
 
     // cautare dupa gen
