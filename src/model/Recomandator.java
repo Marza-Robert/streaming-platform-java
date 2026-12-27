@@ -21,11 +21,19 @@ public class Recomandator {
         }
         return preferat;
     }
+    // daca istoricul e gol, folosim genurile alese la crearea contului
+    private boolean genPotrivit(Utilizator u,Continut c,String genpreferat){
+        if(genpreferat!=null)
+            return genpreferat.equals((c.getGen()).getNume());
+        if(!u.getPreferinte().getGenuri().isEmpty())
+            return u.getPreferinte().contineGen(c.getGen());
+        return true;
+    }
     public List<Continut> recomanda(Utilizator u){
         String genpreferat=gasesteGenPreferat(u);
         List<Continut> rezultat=new ArrayList<>();
         for(Continut c:platforma.getCatalog()){
-            if(genpreferat!=null && !genpreferat.equals((c.getGen()).getNume()))
+            if(!genPotrivit(u,c,genpreferat))
                 continue;
             if(u.aVazut(c))
                 continue;
