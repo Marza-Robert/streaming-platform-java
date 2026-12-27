@@ -24,21 +24,29 @@ public class LoginFrame extends JFrame{
         this.catalogController = catalogController;
 
         setTitle("StreamHub - Login");
-        setSize(400,200);
+        setSize(480, 420);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JPanel sus=new JPanel(new FlowLayout());
-        sus.add(new JLabel("Utilizator:"));
-        sus.add(cmbUtilizatori);
+        JLabel lblNume = new JLabel("STREAMHUB", SwingConstants.CENTER);
+        lblNume.setForeground(Tema.ACCENT);
+        lblNume.setFont(lblNume.getFont().deriveFont(Font.BOLD, 38f));
+        JLabel lblIntrebare = new JLabel("Cine se uita?", SwingConstants.CENTER);
+        lblIntrebare.setFont(lblIntrebare.getFont().deriveFont(18f));
 
-        JPanel jos=new JPanel(new FlowLayout());
-        jos.add(btnIntra);
-        jos.add(btnContNou);
-        jos.add(btnAdmin);
+        btnIntra.setBackground(Tema.ACCENT);
+        btnIntra.setForeground(Color.WHITE);
 
-        add(sus,BorderLayout.CENTER);
-        add(jos,BorderLayout.SOUTH);
+        // toate unul sub altul, cu aceeasi latime
+        JPanel panou = new JPanel(new GridLayout(6, 1, 0, 10));
+        panou.setBorder(BorderFactory.createEmptyBorder(25, 90, 35, 90));
+        panou.add(lblNume);
+        panou.add(lblIntrebare);
+        panou.add(cmbUtilizatori);
+        panou.add(btnIntra);
+        panou.add(btnContNou);
+        panou.add(btnAdmin);
+        add(panou);
 
         incarcaUtilizatori();
         btnAdmin.addActionListener(e -> deschideAdmin());
