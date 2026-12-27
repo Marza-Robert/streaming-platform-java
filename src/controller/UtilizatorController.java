@@ -11,10 +11,12 @@ import java.util.List;
 public class UtilizatorController {
     private Platforma platforma;
     private Recomandator recomandator;
+    private Statistici statistici;
 
     public UtilizatorController(Platforma platforma){
         this.platforma=platforma;
         this.recomandator=new Recomandator(platforma);
+        this.statistici=new Statistici(platforma);
     }
 
     public List<Utilizator> getUtilizatori(){
@@ -23,6 +25,14 @@ public class UtilizatorController {
 
     public List<Continut> getRecomandari(Utilizator u){
         return this.recomandator.recomanda(u);
+    }
+
+    public int minuteVizionate(Utilizator u){
+        return this.statistici.minuteVizionate(u);
+    }
+
+    public String genPreferat(Utilizator u){
+        return this.recomandator.gasesteGenPreferat(u);
     }
 
     public Utilizator creeazaCont(String username, TipAbonament tip, List<Gen> genuri)throws DateInvalideException{
