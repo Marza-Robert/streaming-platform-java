@@ -88,6 +88,14 @@ public class CatalogController {
         return statistici.topDupaNota(10);
     }
 
+    public List<Continut> celeMaiVizionate() {
+        return statistici.celeMaiVizionate(10);
+    }
+
+    public int numarVizionari(Continut c) {
+        return statistici.numarVizionari(c);
+    }
+
     public Map<String, Integer> titluriPeGen() {
         return statistici.titluriPeGen();
     }
