@@ -9,7 +9,7 @@ public class Recomandator {
     public Recomandator(Platforma platforma){
         this.platforma=platforma;
     }
-    private String gasesteGenPreferat(Utilizator u){
+    public String gasesteGenPreferat(Utilizator u){
         Map<String,Integer> aparitii=new HashMap<>();
         String preferat=null;
         for(Vizionare v:u.getIstoric()){

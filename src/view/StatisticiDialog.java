@@ -16,11 +16,12 @@ public class StatisticiDialog extends JDialog {
         this.controller = controller;
 
         setTitle("Statistici");
-        setLayout(new GridLayout(1, 2, 10, 10));   // doua tabele, unul langa altul
+        setLayout(new GridLayout(1, 3, 10, 10));   // trei tabele, unul langa altul
         add(creeazaTop());
+        add(creeazaVizionate());
         add(creeazaGenuri());
 
-        setSize(800, 400);
+        setSize(1100, 400);
         setLocationRelativeTo(parinte);
     }
 
@@ -34,6 +35,17 @@ public class StatisticiDialog extends JDialog {
             loc++;
         }
         return creeazaPanou("Top dupa nota", model);
+    }
+
+    private JPanel creeazaVizionate() {
+        String[] coloane = {"Loc", "Titlu", "Vizionari"};
+        DefaultTableModel model = new DefaultTableModel(coloane, 0);
+        int loc = 1;
+        for (Continut c : controller.celeMaiVizionate()) {
+            model.addRow(new Object[]{loc, c.getTitlu(), controller.numarVizionari(c)});
+            loc++;
+        }
+        return creeazaPanou("Cele mai vizionate", model);
     }
 
     private JPanel creeazaGenuri() {

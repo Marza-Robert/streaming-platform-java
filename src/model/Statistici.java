@@ -27,6 +27,34 @@ public class Statistici {
         return top;
     }
 
+    // de cate ori a fost vizionat un titlu, de toti utilizatorii
+    public int numarVizionari(Continut c) {
+        int nr = 0;
+        for (Utilizator u : platforma.getUtilizatori()) {
+            for (Vizionare v : u.getIstoric()) {
+                if (v.getContinut() == c) {
+                    nr++;
+                }
+            }
+        }
+        return nr;
+    }
+
+    // titlurile cu cele mai multe vizionari
+    public List<Continut> celeMaiVizionate(int cate) {
+        List<Continut> top = new ArrayList<>();
+        for (Continut c : platforma.getCatalog()) {
+            if (numarVizionari(c) > 0) {
+                top.add(c);
+            }
+        }
+        top.sort((a, b) -> numarVizionari(b) - numarVizionari(a));
+        if (top.size() > cate) {
+            return top.subList(0, cate);
+        }
+        return top;
+    }
+
     // pentru fiecare gen, cate titluri sunt in catalog
     public Map<String, Integer> titluriPeGen() {
         Map<String, Integer> rezultat = new HashMap<>();

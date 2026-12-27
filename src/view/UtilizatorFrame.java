@@ -29,6 +29,7 @@ public class UtilizatorFrame extends JFrame{
     private DefaultListModel<String> modelIstoric = new DefaultListModel<>();
     private JList<String> listaIstoric = new JList<>(modelIstoric);
     private JTextArea txtDetalii = new JTextArea();
+    private StatisticiPanel statisticiPanel;
     private JButton btnIesire = new JButton("Iesire din cont");
 
     public UtilizatorFrame(Utilizator utilizator, UtilizatorController utilizatorController, CatalogController catalogController) {
@@ -47,6 +48,8 @@ public class UtilizatorFrame extends JFrame{
         taburi.addTab("Watchlist", tabWatchlist);
         taburi.addTab("Recomandari", new JScrollPane(listaRecomandari));
         taburi.addTab("Istoric", new JScrollPane(listaIstoric));
+        statisticiPanel = new StatisticiPanel(utilizatorController, utilizator);
+        taburi.addTab("Statistici", statisticiPanel);
         add(taburi, BorderLayout.CENTER);
         JPanel jos = new JPanel(new FlowLayout());
         jos.add(btnVizioneaza);
@@ -171,6 +174,8 @@ public class UtilizatorFrame extends JFrame{
             }
             modelIstoric.addElement(rand);
         }
+
+        statisticiPanel.reincarca();
     }
 
     private void scoateDinWatchlist() {
